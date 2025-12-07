@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Taxista — Private Driver Super App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🚖</div>
+        <div class="brand-text">
+          <div class="brand-title">Taxista</div>
+          <div class="brand-sub" data-i18n="brandSub">Private rides with a trusted driver</div>
+        </div>
+      </div>
+      <div class="top-controls">
+        <div class="lang-switch">
+          <button id="langEN" class="lang-btn active">EN</button>
+          <button id="langES" class="lang-btn">ES</button>
+        </div>
+        <div class="mode-switch">
+          <button id="clientModeBtn" class="mode-btn active" data-i18n="clientMode">Client</button>
+          <button id="driverModeBtn" class="mode-btn" data-i18n="driverMode">Driver</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CLIENT VIEW -->
+    <main id="clientView" class="screen active">
+      <!-- MAP FIRST -->
+      <section class="map-section">
+        <div class="map-canvas">
+          <div class="map-layer map-grid"></div>
+          <div class="map-layer map-shade"></div>
+          <div class="map-pin customer"></div>
+          <div id="mapTaxi" class="map-taxi"></div>
+          <div class="map-eta">
+            <span class="eta-label" data-i18n="heroEtaLabel">Typical ETA</span>
+            <span id="heroEta" class="eta-value">7–10 min</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM SHEET -->
+      <section class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <div>
+            <div class="sheet-title" data-i18n="heroTitle">Need a ride right now or later?</div>
+            <div class="sheet-sub" data-i18n="heroSub">
+              Book instantly, schedule ahead, track your ride and talk to your driver like a walkie-talkie.
+            </div>
+          </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <section class="quick-actions">
+          <button id="qaBookBtn" class="qa-card">
+            <div class="qa-icon">📍</div>
+            <div class="qa-text">
+              <div class="qa-title" data-i18n="qaBookTitle">Book / schedule</div>
+              <div class="qa-sub" data-i18n="qaBookSub">Now or future slot</div>
+            </div>
+          </button>
+          <button id="qaCallBtn" class="qa-card">
+            <div class="qa-icon">📞</div>
+            <div class="qa-text">
+              <div class="qa-title" data-i18n="qaCallTitle">Call driver</div>
+              <div class="qa-sub" data-i18n="qaCallSub">Tap to ring Taxista directly</div>
+            </div>
+          </button>
+          <button id="qaChatBtn" class="qa-card">
+            <div class="qa-icon">🎙️</div>
+            <div class="qa-text">
+              <div class="qa-title" data-i18n="qaChatTitle">Walkie-talkie</div>
+              <div class="qa-sub" data-i18n="qaChatSub">Find each other fast</div>
+            </div>
+          </button>
+          <button id="qaGameBtn" class="qa-card">
+            <div class="qa-icon">🎮</div>
+            <div class="qa-text">
+              <div class="qa-title" data-i18n="qaGameTitle">Play in the ride</div>
+              <div class="qa-sub" data-i18n="qaGameSub">Taxi lane mini-game</div>
+            </div>
+          </button>
+        </section>
+
+        <!-- BOOKING PANEL -->
+        <section id="bookingPanel" class="panel">
+          <div class="panel-header">
+            <h2 data-i18n="bookTitle">Book your ride</h2>
+            <span class="chip" data-i18n="bookChip">Now or scheduled · prepaid</span>
+          </div>
+
+          <div class="field-row two">
+            <div class="field">
+              <label for="clientName" data-i18n="fName">Name</label>
+              <input id="clientName" placeholder="John / Juan" />
+            </div>
+            <div class="field">
+              <label for="clientPhone" data-i18n="fPhone">Phone</label>
+              <input id="clientPhone" placeholder="+1 ..." />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pickupInput" data-i18n="fPickup">Pickup location</label>
+            <input id="pickupInput" placeholder="Home, hotel, airport, parking, etc." />
+          </div>
+
+          <div class="field">
+            <label for="dropoffInput" data-i18n="fDropoff">Drop-off</label>
+            <input id="dropoffInput" placeholder="Destination" />
+          </div>
+
+          <div class="field-row three">
+            <div class="field">
+              <label for="rideType" data-i18n="fRideType">Ride type</label>
+              <select id="rideType">
+                <option value="now" data-i18n="fRideNow">Need it now</option>
+                <option value="scheduled" data-i18n="fRideScheduled">Schedule ahead</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="rideDate" data-i18n="fDate">Date</label>
+              <input type="date" id="rideDate" />
+            </div>
+            <div class="field">
+              <label for="rideTime" data-i18n="fTime">Time</label>
+              <input type="time" id="rideTime" />
+            </div>
+          </div>
+
+          <div id="slotGrid" class="slot-grid hidden">
+            <div class="slot-title" data-i18n="slotTitle">Suggested time slots</div>
+            <div class="slot-body">
+              <button class="slot-btn" data-time="08:00">8:00</button>
+              <button class="slot-btn" data-time="09:00">9:00</button>
+              <button class="slot-btn" data-time="10:00">10:00</button>
+              <button class="slot-btn" data-time="11:00">11:00</button>
+              <button class="slot-btn" data-time="13:00">13:00</button>
+              <button class="slot-btn" data-time="15:00">15:00</button>
+              <button class="slot-btn" data-time="17:00">17:00</button>
+            </div>
+            <div class="slot-note" data-i18n="slotNote">
+              In a real system, your taken slots would show blocked and live-synced.
+            </div>
+          </div>
+
+          <div class="field-row two">
+            <div class="field">
+              <label for="paymentMethod" data-i18n="fPayWith">Pay with</label>
+              <select id="paymentMethod">
+                <option value="stripe" data-i18n="payStripe">Card (Stripe)</option>
+                <option value="paypal" data-i18n="payPaypal">PayPal</option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="fPrepayLabel">Prepayment</label>
+              <div class="pill-row">
+                <span class="pill" data-i18n="pillSecure">Secure your driver</span>
+                <span class="pill" data-i18n="pillNoCash">No cash needed on pickup</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="notesInput" data-i18n="fNotes">Notes for your driver (optional)</label>
+            <textarea id="notesInput" rows="2" placeholder="Example: I’m in the underground parking, text when you arrive."></textarea>
+          </div>
+
+          <div class="policy">
+            <div class="policy-title" data-i18n="policyTitle">Cancellation policy</div>
+            <p id="policyText" class="policy-text">
+              You pay in advance to secure your ride. Full refund if you cancel 15+ minutes before a scheduled ride, or within 5 minutes for “need it now”.
+              After that, a fair percentage may be kept because that time was reserved for you.
+            </p>
+          </div>
+
+          <div id="clientMessage" class="message"></div>
+
+          <div class="panel-footer">
+            <button id="confirmRideBtn" class="btn primary wide" data-i18n="btnConfirmPay">
+              Confirm &amp; simulate payment
+            </button>
+          </div>
+        </section>
+
+        <!-- ACTIVE RIDE PANEL -->
+        <section id="activeRidePanel" class="panel hidden">
+          <div class="panel-header">
+            <h2 data-i18n="activeTitle">Active ride</h2>
+            <span id="activeStatus" class="chip status pending" data-i18n="statusPending">Pending</span>
+          </div>
+          <div class="active-layout">
+            <div class="active-left">
+              <div id="activeRoute" class="active-route">–</div>
+              <div class="fare-row">
+                <div>
+                  <div class="fare-label" data-i18n="fareBaseLabel">Base fare</div>
+                  <div id="fareBase" class="fare-value">$0.00</div>
+                </div>
+                <div>
+                  <div class="fare-label" data-i18n="fareWaitLabel">Waiting</div>
+                  <div id="fareWaiting" class="fare-value">$0.00</div>
+                </div>
+                <div>
+                  <div class="fare-label" data-i18n="fareTipLabel">Tip</div>
+                  <div id="fareTip" class="fare-value">$0.00</div>
+                </div>
+              </div>
+              <div class="fare-total-row">
+                <span class="fare-total-label" data-i18n="fareTotalLabel">Estimated total</span>
+                <span id="fareTotal" class="fare-total-value">$0.00</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="active-controls">
+            <div class="wait-block">
+              <div class="wait-header">
+                <span class="wait-label" data-i18n="waitLabel">Waiting meter</span>
+                <span class="wait-rate" data-i18n="waitRate">@ $0.50/min</span>
+              </div>
+              <div class="wait-body">
+                <button id="waitingToggleBtn" class="btn ghost small" data-i18n="btnStartWait">Start waiting</button>
+                <span id="waitingTimer" class="wait-time">00:00</span>
+              </div>
+            </div>
+
+            <div class="tip-block">
+              <div class="tip-label" data-i18n="tipLabel">Tip your driver</div>
+              <div class="tip-buttons">
+                <button class="tip-btn" data-tip="3">$3</button>
+                <button class="tip-btn" data-tip="5">$5</button>
+                <button class="tip-btn" data-tip="10">$10</button>
+                <button class="tip-btn" data-tip="0" data-i18n="tipNone">No tip</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-footer split">
+            <button id="completeRideBtn" class="btn primary" data-i18n="btnCompleteRide">Complete ride</button>
+            <button id="cancelRideBtn" class="btn ghost danger" data-i18n="btnCancelRide">Cancel ride</button>
+          </div>
+        </section>
+
+        <!-- CHAT / WALKIE TALKIE -->
+        <section id="chatPanel" class="panel hidden">
+          <div class="panel-header">
+            <h2 data-i18n="chatTitle">Walkie-talkie chat</h2>
+            <span class="chip" data-i18n="chatChip">Use it when you can’t find each other</span>
+          </div>
+          <div id="chatBox" class="chat-box">
+            <div class="chat-bubble driver" data-i18n="chatSample1">
+              I’m outside by the main entrance in a dark sedan.
+            </div>
+            <div class="chat-bubble client" data-i18n="chatSample2">
+              I’m in the parking structure, level 3, wearing a red jacket.
+            </div>
+          </div>
+          <div class="chat-input-row">
+            <input id="chatInput" class="chat-input" placeholder="Type a short message..." />
+            <button id="chatSendBtn" class="btn primary small" data-i18n="chatSendBtn">Send</button>
+          </div>
+          <p class="hint" data-i18n="chatHint">
+            In the real app this would be voice push-to-talk with presets, so the driver keeps hands mostly free.
+          </p>
+        </section>
+
+        <!-- MINI GAME -->
+        <section id="gamePanel" class="panel">
+          <div class="panel-header">
+            <h2 data-i18n="gameTitle">Taxi Lane Dodge</h2>
+            <span class="chip" data-i18n="gameChip">Simple mini-game while you ride</span>
+          </div>
+          <div class="game-layout">
+            <div id="gameArea" class="game-area">
+              <div class="lane-divider left"></div>
+              <div class="lane-divider right"></div>
+              <div id="gameTaxi" class="game-taxi"></div>
+              <div id="gameOb1" class="game-obstacle"></div>
+              <div id="gameOb2" class="game-obstacle"></div>
+            </div>
+            <div class="game-controls">
+              <div class="game-buttons">
+                <button id="gameLeftBtn" class="btn ghost small">◀</button>
+                <button id="gameRightBtn" class="btn ghost small">▶</button>
+                <button id="gameStartBtn" class="btn primary small" data-i18n="gameStartBtn">Start</button>
+              </div>
+              <div class="game-info">
+                <span data-i18n="gameScoreLabel">Score:</span>
+                <span id="gameScore">0</span>
+                <span id="gameStatus" class="game-status">Ready</span>
+              </div>
+              <p class="hint" data-i18n="gameHint">
+                Use the arrow buttons or your keyboard arrows to dodge traffic.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>© 2025 Taxista — Created by Majestad Digital Labs®</span>
+        </footer>
+      </section>
+    </main>
+
+    <!-- DRIVER VIEW -->
+    <main id="driverView" class="screen">
+      <section class="map-section driver-map">
+        <div class="map-canvas mini">
+          <div class="map-layer map-grid"></div>
+          <div class="map-layer map-shade"></div>
+          <div class="map-pin customer"></div>
+          <div class="map-taxi small"></div>
+        </div>
+      </section>
+
+      <section class="sheet driver-sheet">
+        <div class="sheet-handle"></div>
+        <section class="panel driver-header">
+          <div class="panel-header">
+            <h2 data-i18n="driverTitle">Driver dashboard</h2>
+            <span class="chip online" data-i18n="driverOnline">Online &amp; accepting rides</span>
+          </div>
+          <p class="driver-intro" data-i18n="driverIntro">
+            See who prepaid, where they go, when they’re scheduled and what payment method they chose.
+          </p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2 data-i18n="driverRidesTitle">Today’s rides</h2>
+            <span class="chip" data-i18n="driverRidesChip">Synced from client requests (demo)</span>
+          </div>
+          <div id="driverRidesList" class="rides-list"></div>
+          <div id="driverMessage" class="message"></div>
+        </section>
+
+        <footer class="footer">
+          <span>© 2025 Taxista — Created by Majestad Digital Labs®</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- GAME SUGGEST MODAL -->
+  <div id="gameSuggestModal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <h3 data-i18n="gameSuggestTitle">Play while you ride?</h3>
+      <p data-i18n="gameSuggestText">
+        Your ride is active. Want to play a quick taxi game while we drive?
+      </p>
+      <div class="modal-actions">
+        <button id="gameSuggestPlay" class="btn primary" data-i18n="gameSuggestPlay">Play now</button>
+        <button id="gameSuggestLater" class="btn ghost" data-i18n="gameSuggestLater">Maybe later</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
